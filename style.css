@@ -1,0 +1,363 @@
+/* =========================================
+   TOKENS
+   ========================================= */
+:root {
+  --bg-dark: #3c3a37;
+  --bg-dark-soft: #454340;
+  --tan: #a58767;
+  --tan-light: #d8c5aa;
+  --cream: #ede3d3;
+  --text-light: #f5f1ea;
+  --text-muted: #d8d2c7;
+  --radius-lg: 40px;
+  --radius-pill: 999px;
+  --font-display: 'Baloo 2', 'Roboto', sans-serif;
+  --font-body: 'Roboto', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin: 0;
+}
+
+a {
+  color: var(--tan-light);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   NAVBAR — inline pill nav, sticky
+   ========================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--bg-dark);
+  padding: 18px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.navbar {
+  background-color: var(--tan);
+  border-radius: var(--radius-pill);
+  padding: 6px 10px;
+}
+
+.nav-list {
+  display: flex;          /* makes the navbar inline */
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item {
+  display: inline-block;
+}
+
+.nav-link {
+  display: inline-block;
+  padding: 10px 22px;
+  color: var(--text-light);
+  font-weight: 500;
+  border-radius: var(--radius-pill);
+  transition: background-color 0.2s ease;
+}
+
+.nav-link:hover {
+  background-color: var(--bg-dark-soft);
+  text-decoration: none;
+}
+
+/* =========================================
+   HERO — circular photo + pill banner
+   ========================================= */
+.hero {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  max-width: 1100px;
+  margin: 60px auto 40px;
+  padding: 0 24px;
+}
+
+.hero-photo-frame {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 8px solid var(--cream);
+  background-color: var(--cream);
+  flex-shrink: 0;
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-banner {
+  flex: 1;
+  background-color: var(--tan);
+  border-radius: var(--radius-lg);
+  padding: 40px 60px;
+  min-width: 260px;
+}
+
+.hero-name {
+  font-size: 3rem;
+  color: var(--text-light);
+  line-height: 1.1;
+}
+
+/* =========================================
+   SHARED SECTION STYLES
+   ========================================= */
+section {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 24px;
+}
+
+.section-title {
+  font-size: 1.9rem;
+  color: var(--text-light);
+  margin-bottom: 24px;
+  position: relative;
+  padding-left: 18px;
+  border-left: 6px solid var(--tan);
+}
+
+/* =========================================
+   ABOUT
+   ========================================= */
+.about-content {
+  background-color: var(--bg-dark-soft);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+}
+
+.about-text {
+  color: var(--text-muted);
+  font-weight: 300;
+  margin-bottom: 16px;
+}
+
+.about-video {
+  display: block;
+  max-width: 100%;
+  border-radius: 20px;
+  margin-top: 20px;
+}
+
+/* =========================================
+   WORK / PROJECTS TABLE
+   ========================================= */
+.work-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 14px;
+}
+
+.work-table-header th {
+  text-align: left;
+  color: var(--tan-light);
+  font-family: var(--font-display);
+  font-weight: 600;
+  padding: 0 20px 8px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+}
+
+.work-table-row {
+  background-color: var(--bg-dark-soft);
+}
+
+.work-table-row td {
+  padding: 20px;
+  vertical-align: top;
+  color: var(--text-muted);
+}
+
+.work-table-row td:first-child {
+  border-radius: 16px 0 0 16px;
+  color: var(--text-light);
+  font-family: var(--font-display);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.work-table-row td:last-child {
+  border-radius: 0 16px 16px 0;
+}
+
+/* =========================================
+   RESUME
+   ========================================= */
+.resume-block {
+  background-color: var(--bg-dark-soft);
+  border-radius: var(--radius-lg);
+  padding: 30px 36px;
+  margin-bottom: 24px;
+}
+
+.resume-subtitle {
+  color: var(--tan-light);
+  font-size: 1.2rem;
+  margin-bottom: 14px;
+}
+
+.resume-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.resume-item {
+  color: var(--text-muted);
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.resume-item:last-child {
+  border-bottom: none;
+}
+
+.skill-tag {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 12px;
+  font-size: 0.75rem;
+  color: var(--bg-dark);
+  background-color: var(--tan-light);
+  border-radius: var(--radius-pill);
+}
+
+/* =========================================
+   CONTACT FORM
+   ========================================= */
+.contact-form {
+  background-color: var(--bg-dark-soft);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 500px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  color: var(--tan-light);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.form-input,
+.form-textarea {
+  background-color: var(--bg-dark);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: var(--text-light);
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--tan);
+}
+
+.form-submit {
+  align-self: flex-start;
+  background-color: var(--tan);
+  color: var(--text-light);
+  font-family: var(--font-display);
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 12px 34px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.form-submit:hover {
+  background-color: var(--tan-light);
+  color: var(--bg-dark);
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+.site-footer {
+  text-align: center;
+  padding: 30px 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 700px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-banner {
+    padding: 30px;
+  }
+
+  .hero-name {
+    font-size: 2.2rem;
+  }
+
+  .work-table,
+  .work-table-header,
+  .work-table-row,
+  .work-table-row td {
+    display: block;
+    width: 100%;
+  }
+
+  .work-table-row {
+    border-radius: 16px;
+    margin-bottom: 14px;
+  }
+
+  .work-table-row td:first-child,
+  .work-table-row td:last-child {
+    border-radius: 16px;
+  }
+}
